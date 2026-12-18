@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+
+<html lang="ru" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>документация NetShark</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=d42384f8"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=cd1d70c9"></script>
+    <link rel="index" title="Алфавитный указатель" href="genindex.html" />
+    <link rel="search" title="Поиск" href="search.html" />
+
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+
+
+
+
+
+  </head><body>
+
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+
+
+          <div class="body" role="main">
+
+  <section id="netshark">
+<h1>Документация NetShark<a class="headerlink" href="#netshark" title="Ссылка на этот заголовок">¶</a></h1>
+<p>Игра работает на локальных данных учебных стендов. Точка входа создаёт
+состояние игрока и связывает экраны справочника и терминала. Терминал
+передаёт ввод движку, который выбирает обработчик и возвращает строки
+вывода. Прогрессия обновляет состояние и очередь уведомлений.</p>
+<section id="module-main">
+<span id="id1"></span><h2>Запуск игры<a class="headerlink" href="#module-main" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="main._eye_openness">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">_eye_openness</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">elapsed</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">float</span></span></span><a class="headerlink" href="#main._eye_openness" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рассчитывает фазу моргания.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>elapsed</strong> – Время с начала заставки в секундах.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Степень открытия глаза от нуля до единицы.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main._new_canvas">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">_new_canvas</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">screen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Surface</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Surface</span></span></span><a class="headerlink" href="#main._new_canvas" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт холст с пропорциями экрана.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>screen</strong> – Поверхность окна игры.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Поверхность для отрисовки кадра.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main._present">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">_present</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">screen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Surface</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#main._present" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Масштабирует и выводит кадр.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>canvas</strong> – Исходный холст кадра.</p></li>
+<li><p><strong>screen</strong> – Поверхность окна игры.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.main">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#main.main" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает заставку и цикл обработки событий игры.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="main.run">
+<span class="sig-prename descclassname"><span class="pre">main.</span></span><span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#main.run" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запускает игру и сообщает об ошибках Pygame в консоли.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Код завершения программы для операционной системы.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-netshark.world">
+<span id="id2"></span><h2>Состояние и прогрессия<a class="headerlink" href="#module-netshark.world" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Состояние прохождения игрока.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.world.GameState">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.world.</span></span><span class="sig-name descname"><span class="pre">GameState</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">achievements</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compromised_targets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">set</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">notifications</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list[tuple[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">str]]</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mission_stage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_headers_seen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">http_body_seen</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.world.GameState" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Хранит состояние игровой сессии.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.world.GameState.level">
+<span class="sig-name descname"><span class="pre">level</span></span><a class="headerlink" href="#netshark.world.GameState.level" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Уровень игрока.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.world.GameState.achievements">
+<span class="sig-name descname"><span class="pre">achievements</span></span><a class="headerlink" href="#netshark.world.GameState.achievements" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Идентификаторы полученных достижений.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.world.GameState.compromised_targets">
+<span class="sig-name descname"><span class="pre">compromised_targets</span></span><a class="headerlink" href="#netshark.world.GameState.compromised_targets" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Названия стендов с отметкой симуляции.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>set[str]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.world.GameState.notifications">
+<span class="sig-name descname"><span class="pre">notifications</span></span><a class="headerlink" href="#netshark.world.GameState.notifications" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Очередь пар из заголовка и текста.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>list[tuple[str, str]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.world.GameState.mission_stage">
+<span class="sig-name descname"><span class="pre">mission_stage</span></span><a class="headerlink" href="#netshark.world.GameState.mission_stage" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Индекс активного задания.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.world.GameState.http_headers_seen">
+<span class="sig-name descname"><span class="pre">http_headers_seen</span></span><a class="headerlink" href="#netshark.world.GameState.http_headers_seen" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Игрок получил заголовки в первом задании.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.world.GameState.http_body_seen">
+<span class="sig-name descname"><span class="pre">http_body_seen</span></span><a class="headerlink" href="#netshark.world.GameState.http_body_seen" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Игрок получил тело ответа в первом задании.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>bool</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-netshark.progression">Последовательная кампания учебного стенда.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.progression.Mission">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.progression.</span></span><span class="sig-name descname"><span class="pre">Mission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">briefing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">handbook</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reward</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.progression.Mission" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описывает одно задание кампании.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.progression.Mission.title">
+<span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" href="#netshark.progression.Mission.title" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Название задания.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.progression.Mission.briefing">
+<span class="sig-name descname"><span class="pre">briefing</span></span><a class="headerlink" href="#netshark.progression.Mission.briefing" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Вводная для игрока.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.progression.Mission.objective">
+<span class="sig-name descname"><span class="pre">objective</span></span><a class="headerlink" href="#netshark.progression.Mission.objective" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Результат, который требуется получить.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.progression.Mission.target">
+<span class="sig-name descname"><span class="pre">target</span></span><a class="headerlink" href="#netshark.progression.Mission.target" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Имя учебного стенда.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.progression.Mission.handbook">
+<span class="sig-name descname"><span class="pre">handbook</span></span><a class="headerlink" href="#netshark.progression.Mission.handbook" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Название нужного раздела.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.progression.Mission.reward">
+<span class="sig-name descname"><span class="pre">reward</span></span><a class="headerlink" href="#netshark.progression.Mission.reward" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Сообщение о награде.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.progression.current_mission">
+<span class="sig-prename descclassname"><span class="pre">netshark.progression.</span></span><span class="sig-name descname"><span class="pre">current_mission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.world.GameState" title="netshark.world.GameState"><span class="pre">GameState</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#netshark.progression.Mission" title="netshark.progression.Mission"><span class="pre">Mission</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#netshark.progression.current_mission" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Находит текущее задание.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> – Состояние игрока.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Текущая миссия или None, если кампания завершена.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.progression.complete_current_mission">
+<span class="sig-prename descclassname"><span class="pre">netshark.progression.</span></span><span class="sig-name descname"><span class="pre">complete_current_mission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.world.GameState" title="netshark.world.GameState"><span class="pre">GameState</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#netshark.progression.Mission" title="netshark.progression.Mission"><span class="pre">Mission</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#netshark.progression.complete_current_mission" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Засчитывает задание, обновляет уровень и ставит уведомление в очередь.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> – Изменяемое состояние игрока.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Завершённая миссия или None, если кампания уже закончилась.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-netshark.achievements">Достижения за обнаружение данных на учебных стендах.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.achievements.Achievement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.achievements.</span></span><span class="sig-name descname"><span class="pre">Achievement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">id</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">artifact</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.achievements.Achievement" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описывает условие получения достижения.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.achievements.Achievement.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#netshark.achievements.Achievement.id" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Уникальный идентификатор.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.achievements.Achievement.title">
+<span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" href="#netshark.achievements.Achievement.title" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Заголовок уведомления.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.achievements.Achievement.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#netshark.achievements.Achievement.description" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Текст уведомления.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.achievements.Achievement.target">
+<span class="sig-name descname"><span class="pre">target</span></span><a class="headerlink" href="#netshark.achievements.Achievement.target" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Имя стенда.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.achievements.Achievement.field">
+<span class="sig-name descname"><span class="pre">field</span></span><a class="headerlink" href="#netshark.achievements.Achievement.field" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Поле результата.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.achievements.Achievement.artifact">
+<span class="sig-name descname"><span class="pre">artifact</span></span><a class="headerlink" href="#netshark.achievements.Achievement.artifact" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Значение, которое нужно обнаружить.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.achievements.Achievement.level">
+<span class="sig-name descname"><span class="pre">level</span></span><a class="headerlink" href="#netshark.achievements.Achievement.level" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Минимальный уровень после награды.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.achievements.unlock_for_artifact">
+<span class="sig-prename descclassname"><span class="pre">netshark.achievements.</span></span><span class="sig-name descname"><span class="pre">unlock_for_artifact</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.world.GameState" title="netshark.world.GameState"><span class="pre">GameState</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">artifact</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#netshark.achievements.Achievement" title="netshark.achievements.Achievement"><span class="pre">Achievement</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#netshark.achievements.unlock_for_artifact" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выдаёт достижение при первом обнаружении артефакта.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state</strong> – Изменяемое состояние игрока.</p></li>
+<li><p><strong>target</strong> – Имя учебного стенда.</p></li>
+<li><p><strong>field</strong> – Поле с найденными данными.</p></li>
+<li><p><strong>artifact</strong> – Найденное значение.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Новое достижение или None, если награды нет.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-netshark.terminal.engine">
+<span id="id3"></span><h2>Терминал и стенды<a class="headerlink" href="#module-netshark.terminal.engine" title="Ссылка на этот заголовок">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.terminal.engine.TerminalEngine">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.terminal.engine.</span></span><span class="sig-name descname"><span class="pre">TerminalEngine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.world.GameState" title="netshark.world.GameState"><span class="pre">GameState</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.engine.TerminalEngine" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выбирает обработчики и передаёт их вывод интерфейсу терминала.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.engine.TerminalEngine.state">
+<span class="sig-name descname"><span class="pre">state</span></span><a class="headerlink" href="#netshark.terminal.engine.TerminalEngine.state" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Текущее состояние игрока.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.engine.TerminalEngine.start_command">
+<span class="sig-name descname"><span class="pre">start_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raw</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.engine.TerminalEngine.start_command" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Разбирает ввод и передаёт строки результата или ошибки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>raw</strong> – Строка из поля ввода терминала.</p>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки вывода с задержкой показа.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.engine.TerminalEngine._find_command">
+<span class="sig-name descname"><span class="pre">_find_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#netshark.terminal.commands.CommandSpec" title="netshark.terminal.commands.CommandSpec"><span class="pre">CommandSpec</span></a></span></span><a class="headerlink" href="#netshark.terminal.engine.TerminalEngine._find_command" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Возвращает обработчик команды, доступной игроку.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> – Нормализованное имя команды.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Спецификация найденной команды.</p>
+</dd>
+<dt class="field-odd">Исключение<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>CommandUnavailable</strong> – Команда неизвестна или ещё не открылась.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.terminal.engine.OutputLine">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.terminal.engine.</span></span><span class="sig-name descname"><span class="pre">OutputLine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.engine.OutputLine" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описывает строку вывода.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.engine.OutputLine.text">
+<span class="sig-name descname"><span class="pre">text</span></span><a class="headerlink" href="#netshark.terminal.engine.OutputLine.text" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Текст или управляющая метка.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.engine.OutputLine.delay">
+<span class="sig-name descname"><span class="pre">delay</span></span><a class="headerlink" href="#netshark.terminal.engine.OutputLine.delay" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Задержка до следующей строки в секундах.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception" id="module-netshark.terminal.commands">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">CommandError</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandError" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ошибка ввода или доступа в игровом терминале.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.terminal.commands.OutputLine">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">OutputLine</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delay</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.commands.OutputLine" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описывает строку вывода.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.OutputLine.text">
+<span class="sig-name descname"><span class="pre">text</span></span><a class="headerlink" href="#netshark.terminal.commands.OutputLine.text" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Текст или управляющая метка.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.OutputLine.delay">
+<span class="sig-name descname"><span class="pre">delay</span></span><a class="headerlink" href="#netshark.terminal.commands.OutputLine.delay" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Задержка до следующей строки в секундах.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandContext">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">CommandContext</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.world.GameState" title="netshark.world.GameState"><span class="pre">GameState</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.commands.CommandContext" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Передаёт обработчику контекст игры.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandContext.state">
+<span class="sig-name descname"><span class="pre">state</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandContext.state" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Общее состояние игрока.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#netshark.world.GameState" title="netshark.world.GameState">netshark.world.GameState</a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">CommandSpec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">name:</span> <span class="pre">str,</span> <span class="pre">description:</span> <span class="pre">str,</span> <span class="pre">usage:</span> <span class="pre">str,</span> <span class="pre">required_level:</span> <span class="pre">int</span> <span class="pre">=</span> <span class="pre">1,</span> <span class="pre">fields:</span> <span class="pre">dict[str,</span> <span class="pre">float]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">handler:</span> <span class="pre">~typing.Callable[[list[str],</span> <span class="pre">~netshark.terminal.commands.CommandContext],</span> <span class="pre">~typing.Iterator[~netshark.terminal.commands.OutputLine]]</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">category:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">'Разведка',</span> <span class="pre">mission_stage:</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описывает команду терминала.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec.name" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Имя команды.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec.description" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Текст справки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec.usage">
+<span class="sig-name descname"><span class="pre">usage</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec.usage" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Формат ввода.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec.required_level">
+<span class="sig-name descname"><span class="pre">required_level</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec.required_level" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Минимальный уровень.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec.fields">
+<span class="sig-name descname"><span class="pre">fields</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec.fields" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Поля ответа и задержки вывода в секундах.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, float]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec.handler">
+<span class="sig-name descname"><span class="pre">handler</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec.handler" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Функция обработки команды.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Callable[[list[str], <a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext">netshark.terminal.commands.CommandContext</a>], Iterator[<a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine">netshark.terminal.commands.OutputLine</a>]] | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec.category">
+<span class="sig-name descname"><span class="pre">category</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec.category" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Глава справочника.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.commands.CommandSpec.mission_stage">
+<span class="sig-name descname"><span class="pre">mission_stage</span></span><a class="headerlink" href="#netshark.terminal.commands.CommandSpec.mission_stage" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Этап открытия или None для общих команд.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int | None</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._mission">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_mission</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext"><span class="pre">CommandContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.commands._mission" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показывает условия текущей миссии.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – Аргументы из строки терминала.</p></li>
+<li><p><strong>ctx</strong> – Контекст с текущим состоянием игрока.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки результата, подсказку или маркер интерфейса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._curl">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_curl</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext"><span class="pre">CommandContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.commands._curl" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выдаёт подготовленный HTTP-ответ учебного стенда.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – Аргументы из строки терминала.</p></li>
+<li><p><strong>ctx</strong> – Контекст с текущим состоянием игрока.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки результата, подсказку или маркер интерфейса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._wfuzz">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_wfuzz</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext"><span class="pre">CommandContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.commands._wfuzz" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выводит заранее сохранённые результаты игрового задания.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – Аргументы из строки терминала.</p></li>
+<li><p><strong>ctx</strong> – Контекст с текущим состоянием игрока.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки результата, подсказку или маркер интерфейса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._metasploit">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_metasploit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext"><span class="pre">CommandContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.commands._metasploit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выводит результат финальной игровой симуляции.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – Аргументы из строки терминала.</p></li>
+<li><p><strong>ctx</strong> – Контекст с текущим состоянием игрока.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки результата, подсказку или маркер интерфейса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._help">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_help</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext"><span class="pre">CommandContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.commands._help" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показывает доступные команды или справку по одной команде.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – Аргументы из строки терминала.</p></li>
+<li><p><strong>ctx</strong> – Контекст с текущим состоянием игрока.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки результата, подсказку или маркер интерфейса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._targets">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_targets</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext"><span class="pre">CommandContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.commands._targets" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показывает учебную цель текущей миссии.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – Аргументы из строки терминала.</p></li>
+<li><p><strong>ctx</strong> – Контекст с текущим состоянием игрока.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки результата, подсказку или маркер интерфейса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._generic">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_generic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">handler_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.commands._generic" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт обработчик ответов из данных стенда.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>handler_name</strong> – Имя команды в реестре.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Функция, которая отдаёт строки ответа.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._clear">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext"><span class="pre">CommandContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.commands._clear" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запрашивает очистку истории терминала.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – Аргументы из строки терминала.</p></li>
+<li><p><strong>ctx</strong> – Контекст с текущим состоянием игрока.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки результата, подсказку или маркер интерфейса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.commands._exit">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.commands.</span></span><span class="sig-name descname"><span class="pre">_exit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ctx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.commands.CommandContext" title="netshark.terminal.commands.CommandContext"><span class="pre">CommandContext</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Iterator</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.OutputLine" title="netshark.terminal.commands.OutputLine"><span class="pre">OutputLine</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.commands._exit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Запрашивает закрытие терминала.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>args</strong> – Аргументы из строки терминала.</p></li>
+<li><p><strong>ctx</strong> – Контекст с текущим состоянием игрока.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p>Строки результата, подсказку или маркер интерфейса.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class" id="module-netshark.terminal.targets">
+<dt class="sig sig-object py" id="netshark.terminal.targets.Target">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.terminal.targets.</span></span><span class="sig-name descname"><span class="pre">Target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">name:</span> <span class="pre">str,</span> <span class="pre">hosts:</span> <span class="pre">tuple[str,</span> <span class="pre">...],</span> <span class="pre">data:</span> <span class="pre">dict[str,</span> <span class="pre">tuple[str,</span> <span class="pre">...]]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.targets.Target" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описывает локальный учебный стенд.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.targets.Target.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#netshark.terminal.targets.Target.name" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Внутреннее имя стенда.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.targets.Target.hosts">
+<span class="sig-name descname"><span class="pre">hosts</span></span><a class="headerlink" href="#netshark.terminal.targets.Target.hosts" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Имена и адреса для поиска.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[str, …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.targets.Target.data">
+<span class="sig-name descname"><span class="pre">data</span></span><a class="headerlink" href="#netshark.terminal.targets.Target.data" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Подготовленные ответы по типам данных.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>dict[str, tuple[str, …]]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.targets.find_target">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.targets.</span></span><span class="sig-name descname"><span class="pre">find_target</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">needle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#netshark.terminal.targets.Target" title="netshark.terminal.targets.Target"><span class="pre">Target</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#netshark.terminal.targets.find_target" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Ищет стенд без учёта регистра.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>needle</strong> – Имя стенда или один из его адресов.</p>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Найденный стенд или None.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-netshark.terminal.gui">
+<span id="id4"></span><h2>Интерфейс и уведомления<a class="headerlink" href="#module-netshark.terminal.gui" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Интерфейс игрового терминала NetShark.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.terminal.gui.</span></span><span class="sig-name descname"><span class="pre">TerminalGUI</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">engine</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.terminal.engine.TerminalEngine" title="netshark.terminal.engine.TerminalEngine"><span class="pre">TerminalEngine</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">font_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">20</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обрабатывает ввод команд и показывает ответы движка.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.engine">
+<span class="sig-name descname"><span class="pre">engine</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.engine" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Движок игрового терминала.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.is_open">
+<span class="sig-name descname"><span class="pre">is_open</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.is_open" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Принимает ли терминал ввод с клавиатуры.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.input_text">
+<span class="sig-name descname"><span class="pre">input_text</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.input_text" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Текущая строка ввода.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.history">
+<span class="sig-name descname"><span class="pre">history</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.history" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Список введённых команд и строк ответа.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._output">
+<span class="sig-name descname"><span class="pre">_output</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._output" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Итератор ответа или None, если вывод не идёт.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._time_left">
+<span class="sig-name descname"><span class="pre">_time_left</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._time_left" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Время до следующей строки в секундах.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._font_size">
+<span class="sig-name descname"><span class="pre">_font_size</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._font_size" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Размер шрифта истории в пикселях.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._input_font">
+<span class="sig-name descname"><span class="pre">_input_font</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._input_font" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Шрифт ввода или None до первой отрисовки.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._text_font">
+<span class="sig-name descname"><span class="pre">_text_font</span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._text_font" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Шрифт истории или None до первой отрисовки.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.open">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.open" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Открывает терминал и очищает строку ввода.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.close" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Закрывает терминал, очищает ввод и останавливает вывод.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.handle_event">
+<span class="sig-name descname"><span class="pre">handle_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.handle_event" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обрабатывает нажатия клавиш в открытом терминале.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – Событие из очереди Pygame.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._submit">
+<span class="sig-name descname"><span class="pre">_submit</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._submit" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Отправляет непустую команду движку и начинает вывод ответа.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.update" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Выводит строки ответа с учётом задержек между ними.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dt</strong> – Время с прошлого кадра в секундах.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._wrap_line">
+<span class="sig-name descname"><span class="pre">_wrap_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._wrap_line" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Переносит текст по границам слов.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>text</strong> – Одна запись из истории терминала.</p></li>
+<li><p><strong>max_width</strong> – Доступная ширина строки в пикселях.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Список строк для вывода. Пустая запись занимает одну строку.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._draw_history">
+<span class="sig-name descname"><span class="pre">_draw_history</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._draw_history" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует последние строки истории над полем ввода.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>canvas</strong> – Поверхность Pygame для рисования.</p></li>
+<li><p><strong>margin</strong> – Отступ от края в пикселях.</p></li>
+<li><p><strong>line_height</strong> – Высота строки в пикселях.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI._draw_prompt">
+<span class="sig-name descname"><span class="pre">_draw_prompt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">margin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">line_height</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI._draw_prompt" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует разделитель, уровень игрока и строку ввода.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>canvas</strong> – Поверхность Pygame для рисования.</p></li>
+<li><p><strong>margin</strong> – Отступ от края в пикселях.</p></li>
+<li><p><strong>line_height</strong> – Высота строки в пикселях.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.terminal.gui.TerminalGUI.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Surface</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.gui.TerminalGUI.draw" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует историю и строку ввода терминала.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> – Поверхность Pygame для текущего кадра.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-netshark.notifications">Всплывающие уведомления о достижениях и выполненных заданиях.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.notifications.AchievementNotifications">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.notifications.</span></span><span class="sig-name descname"><span class="pre">AchievementNotifications</span></span><a class="headerlink" href="#netshark.notifications.AchievementNotifications" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Показывает уведомления по очереди.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.notifications.AchievementNotifications.DISPLAY_TIME">
+<span class="sig-name descname"><span class="pre">DISPLAY_TIME</span></span><a class="headerlink" href="#netshark.notifications.AchievementNotifications.DISPLAY_TIME" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Время показа одного уведомления в секундах.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.notifications.AchievementNotifications._active">
+<span class="sig-name descname"><span class="pre">_active</span></span><a class="headerlink" href="#netshark.notifications.AchievementNotifications._active" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Пара из заголовка и описания или None, если панель скрыта.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.notifications.AchievementNotifications._time_left">
+<span class="sig-name descname"><span class="pre">_time_left</span></span><a class="headerlink" href="#netshark.notifications.AchievementNotifications._time_left" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Оставшееся время показа в секундах.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.notifications.AchievementNotifications._title_font">
+<span class="sig-name descname"><span class="pre">_title_font</span></span><a class="headerlink" href="#netshark.notifications.AchievementNotifications._title_font" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Шрифт заголовка или None до загрузки.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.notifications.AchievementNotifications._body_font">
+<span class="sig-name descname"><span class="pre">_body_font</span></span><a class="headerlink" href="#netshark.notifications.AchievementNotifications._body_font" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Шрифт описания или None до загрузки.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.notifications.AchievementNotifications.update">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.world.GameState" title="netshark.world.GameState"><span class="pre">GameState</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dt</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#netshark.notifications.AchievementNotifications.update" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Обновляет таймер и выбирает следующее уведомление.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state</strong> – Состояние игры с очередью уведомлений.</p></li>
+<li><p><strong>dt</strong> – Время с прошлого кадра в секундах.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="netshark.notifications.AchievementNotifications.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">canvas</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Surface</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#netshark.notifications.AchievementNotifications.draw" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует активное уведомление в правом верхнем углу.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>canvas</strong> – Поверхность Pygame для текущего кадра.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<p id="module-netshark.terminal.eye">Короткая ASCII-анимация глаза при запуске терминала.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.eye.draw">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.eye.</span></span><span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">font</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Font</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">openness</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#netshark.terminal.eye.draw" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует кадр заставки.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>surface</strong> – Поверхность кадра.</p></li>
+<li><p><strong>font</strong> – Моноширинный шрифт заставки.</p></li>
+<li><p><strong>openness</strong> – Текущая степень открытия глаза.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="module-netshark.handbook">
+<span id="id5"></span><h2>Справочник<a class="headerlink" href="#module-netshark.handbook" title="Ссылка на этот заголовок">¶</a></h2>
+<p>Текстовые вводные страницы и разделы, собранные из реестра команд.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="netshark.handbook.Section">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">netshark.handbook.</span></span><span class="sig-name descname"><span class="pre">Section</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">required_level</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">paragraphs</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">commands</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.CommandSpec" title="netshark.terminal.commands.CommandSpec"><span class="pre">CommandSpec</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.handbook.Section" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Описывает главу справочника.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.handbook.Section.title">
+<span class="sig-name descname"><span class="pre">title</span></span><a class="headerlink" href="#netshark.handbook.Section.title" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Название главы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.handbook.Section.required_level">
+<span class="sig-name descname"><span class="pre">required_level</span></span><a class="headerlink" href="#netshark.handbook.Section.required_level" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Уровень доступа.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>int</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.handbook.Section.paragraphs">
+<span class="sig-name descname"><span class="pre">paragraphs</span></span><a class="headerlink" href="#netshark.handbook.Section.paragraphs" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Текст главы.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[str, …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="netshark.handbook.Section.commands">
+<span class="sig-name descname"><span class="pre">commands</span></span><a class="headerlink" href="#netshark.handbook.Section.commands" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Инструменты, описанные в главе.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>tuple[<a class="reference internal" href="#netshark.terminal.commands.CommandSpec" title="netshark.terminal.commands.CommandSpec">netshark.terminal.commands.CommandSpec</a>, …]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.handbook.available_commands">
+<span class="sig-prename descclassname"><span class="pre">netshark.handbook.</span></span><span class="sig-name descname"><span class="pre">available_commands</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">section</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#netshark.handbook.Section" title="netshark.handbook.Section"><span class="pre">Section</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">mission_stage</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">int</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#netshark.terminal.commands.CommandSpec" title="netshark.terminal.commands.CommandSpec"><span class="pre">CommandSpec</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#netshark.handbook.available_commands" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Подбирает инструменты главы для текущего задания.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>section</strong> – Выбранная глава.</p></li>
+<li><p><strong>mission_stage</strong> – Индекс текущей миссии.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Кортеж доступных инструментов.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p id="module-netshark.terminal.book">Полевой справочник. Закладки и разворот в координатах 960 × 640.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.book.font">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.book.</span></span><span class="sig-name descname"><span class="pre">font</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.book.font" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Возвращает шрифт из кэша.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>size</strong> – Размер шрифта.</p></li>
+<li><p><strong>bold</strong> – Использовать полужирное начертание.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Объект шрифта Pygame.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.book.label">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.book.</span></span><span class="sig-name descname"><span class="pre">label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(44,</span> <span class="pre">32,</span> <span class="pre">29)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.book.label" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует строку текста.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>s</strong> – Поверхность назначения.</p></li>
+<li><p><strong>value</strong> – Текст строки.</p></li>
+<li><p><strong>x</strong> – Горизонтальная координата.</p></li>
+<li><p><strong>y</strong> – Вертикальная координата.</p></li>
+<li><p><strong>size</strong> – Размер шрифта.</p></li>
+<li><p><strong>color</strong> – Цвет текста RGB.</p></li>
+<li><p><strong>bold</strong> – Использовать полужирное начертание.</p></li>
+<li><p><strong>center</strong> – Считать x координатой центра строки.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.book.block">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.book.</span></span><span class="sig-name descname"><span class="pre">block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(44,</span> <span class="pre">32,</span> <span class="pre">29)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">16</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.book.block" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует текст с переносами.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>s</strong> – Поверхность назначения.</p></li>
+<li><p><strong>value</strong> – Текст блока.</p></li>
+<li><p><strong>x</strong> – Левая координата.</p></li>
+<li><p><strong>y</strong> – Верхняя координата.</p></li>
+<li><p><strong>color</strong> – Цвет текста RGB.</p></li>
+<li><p><strong>size</strong> – Размер шрифта.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Результат<span class="colon">:</span></dt>
+<dd class="field-even"><p>Координата следующей строки после блока.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.book.panel">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.book.</span></span><span class="sig-name descname"><span class="pre">panel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colors</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.book.panel" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует рамку из вложенных слоёв.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>s</strong> – Поверхность назначения.</p></li>
+<li><p><strong>rect</strong> – Прямоугольник внешнего слоя.</p></li>
+<li><p><strong>colors</strong> – Цвета слоёв от внешнего к внутреннему.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.book.background">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.book.</span></span><span class="sig-name descname"><span class="pre">background</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.book.background" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Создаёт и кэширует фон разворота.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Результат<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Поверхность с основой книги.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="netshark.terminal.book.draw_book">
+<span class="sig-prename descclassname"><span class="pre">netshark.terminal.book.</span></span><span class="sig-name descname"><span class="pre">draw_book</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">surface</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">selected_page</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mission_stage</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#netshark.terminal.book.draw_book" title="Ссылка на это определение">¶</a></dt>
+<dd><p>Рисует текущий разворот и навигацию.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Параметры<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>surface</strong> – Поверхность кадра.</p></li>
+<li><p><strong>selected</strong> – Индекс выбранной главы.</p></li>
+<li><p><strong>selected_page</strong> – Индекс страницы в главе.</p></li>
+<li><p><strong>level</strong> – Текущий уровень игрока.</p></li>
+<li><p><strong>mission_stage</strong> – Индекс текущей миссии.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+          </div>
+
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="#">NetShark</a></h1>
+
+
+
+
+
+
+
+
+<h3>Навигация</h3>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="#">Documentation overview</a><ul>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;.
+
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+
+    </div>
+
+
+
+
+  </body>
+</html>
