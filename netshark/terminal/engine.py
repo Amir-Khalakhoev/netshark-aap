@@ -2,24 +2,45 @@ from __future__ import annotations
 
 from typing import Iterator
 
-from netshark.achievements import unlock_for_artifact
 from netshark.terminal.commands import (
     COMMANDS,
     CommandContext,
     CommandSpec,
     OutputLine,
 )
-from netshark.terminal.targets import find_target
 from netshark.world import GameState
 
 __all__ = ["TerminalEngine", "OutputLine"]
 
 
+class CommandUnavailable(ValueError):
+    """Сигнализирует, что команду нельзя запустить."""
+
+
 class TerminalEngine:
+    """Выбирает обработчики и передаёт их вывод интерфейсу терминала.
+
+    Attributes:
+        state: Текущее состояние игрока.
+    """
+
     def __init__(self, state: GameState):
+        """Сохраняет состояние игрока.
+
+        Args:
+            state: Общее состояние текущей партии.
+        """
         self.state = state
 
     def start_command(self, raw: str) -> Iterator[OutputLine]:
+        """Разбирает ввод и передаёт строки результата или ошибки.
+
+        Args:
+            raw: Строка из поля ввода терминала.
+
+        Yields:
+            Строки вывода с задержкой показа.
+        """
         stripped = raw.strip()
         if not stripped:
             return
@@ -28,10 +49,28 @@ class TerminalEngine:
         parts = stripped.split()
         name, args = parts[0].lower(), parts[1:]
 
+        try:
+            spec = self._find_command(name)
+            ctx = CommandContext(state=self.state)
+            yield from spec.handler(args, ctx)
+        except CommandUnavailable as error:
+            yield OutputLine(str(error), 0.1)
+
+    def _find_command(self, name: str) -> CommandSpec:
+        """Возвращает обработчик команды, доступной игроку.
+
+        Args:
+            name: Нормализованное имя команды.
+
+        Returns:
+            Спецификация найденной команды.
+
+        Raises:
+            CommandUnavailable: Команда неизвестна или ещё не открылась.
+        """
         spec = COMMANDS.get(name)
-        if spec is None:
-            yield OutputLine(f"Команда не найдена: {name}", 0.1)
-            return
+        if spec is None or spec.handler is None:
+            raise CommandUnavailable(f"Команда не найдена: {name}")
 
         stage_ok = (
             spec.mission_stage is None
@@ -39,45 +78,13 @@ class TerminalEngine:
             or (spec.name == "curl" and self.state.mission_stage == 1)
         )
         if not stage_ok:
-            yield OutputLine(
-                f"Команда «{spec.name}» пока закрыта. Выполни текущее задание: mission.",
-                0.1,
+            raise CommandUnavailable(
+                f"Команда «{spec.name}» пока закрыта. "
+                "Выполни текущее задание: mission."
             )
-            return
-
         if self.state.level < spec.required_level:
-            yield OutputLine(
-                f"Доступ к команде «{spec.name}» открывается с уровня {spec.required_level}.",
-                0.1,
+            raise CommandUnavailable(
+                f"Доступ к команде «{spec.name}» открывается "
+                f"с уровня {spec.required_level}."
             )
-            return
-
-        if spec.handler is not None:
-            ctx = CommandContext(state=self.state)
-            yield from spec.handler(args, ctx)
-            return
-
-        yield from self._run(spec, args)
-
-    def _run(self, spec: CommandSpec, args: list[str]) -> Iterator[OutputLine]:
-        if not args:
-            yield OutputLine(f"Использование: {spec.usage}", 0.1)
-            return
-
-        target = find_target(args[0])
-        if target is None:
-            yield OutputLine(f"Учебная цель не найдена: {args[0]}", 0.1)
-            return
-
-        yield OutputLine(f"[*] {spec.name} -> {target.name} ({target.hosts[0]})", 0.2)
-
-        for field_name, delay in spec.fields.items():
-            rows = target.data.get(field_name, ())
-            if not rows:
-                continue
-            yield OutputLine(f"[*] Сбор '{field_name}'...", 0.15)
-            for row in rows:
-                unlock_for_artifact(self.state, target.name, field_name, row)
-                yield OutputLine(f"    {row}", delay)
-
-        yield OutputLine("[*] Готово.", 0.1)
+        return spec

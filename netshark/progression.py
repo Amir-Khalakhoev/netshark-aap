@@ -55,12 +55,28 @@ MISSIONS = (
 
 
 def current_mission(state: GameState) -> Mission | None:
+    """Находит текущее задание.
+
+    Args:
+        state: Состояние игрока.
+
+    Returns:
+        Текущая миссия или None, если кампания завершена.
+    """
     if state.mission_stage >= len(MISSIONS):
         return None
     return MISSIONS[state.mission_stage]
 
 
 def complete_current_mission(state: GameState) -> Mission | None:
+    """Засчитывает задание, обновляет уровень и ставит уведомление в очередь.
+
+    Args:
+        state: Изменяемое состояние игрока.
+
+    Returns:
+        Завершённая миссия или None, если кампания уже закончилась.
+    """
     mission = current_mission(state)
     if mission is None:
         return None

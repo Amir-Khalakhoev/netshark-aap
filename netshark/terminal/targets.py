@@ -19,8 +19,6 @@ TARGETS: tuple[Target, ...] = (
             "web_paths": ("/robots.txt [200]", "/wp-login.php [200]", "/.git/config [200]"),
             "dns": ("kafka.local A 10.0.0.12", "mail.kafka.local MX 10 mail.kafka.local"),
             "headers": ("Server: nginx/1.18.0", "X-Powered-By: PHP/8.1"),
-            "robots": ("User-agent: *", "Disallow: /wp-admin/", "Disallow: /.git/"),
-            "fuzz_paths": ("200  /", "200  /robots.txt", "302  /wp-admin", "200  /wp-login.php", "403  /.git/config"),
             "robots": ("User-agent: *", "Disallow: /admin/", "Disallow: /.git/"),
             "fuzz_paths": ("200  /", "200  /robots.txt", "200  /wp-login.php", "403  /.git/config"),
             "whois": ("Domain: kafka.local", "Organization: Kafka Research Lab", "Contact: admin@kafka.local"),
@@ -53,7 +51,14 @@ TARGETS: tuple[Target, ...] = (
 
 
 def find_target(needle: str) -> Target | None:
-    """Ищет учебную цель по имени или адресу."""
+    """Ищет стенд без учёта регистра.
+
+    Args:
+        needle: Имя стенда или один из его адресов.
+
+    Returns:
+        Найденный стенд или None.
+    """
     needle = needle.lower()
     for t in TARGETS:
         if needle == t.name.lower() or needle in (h.lower() for h in t.hosts):

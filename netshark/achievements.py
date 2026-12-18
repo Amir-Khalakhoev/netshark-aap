@@ -51,7 +51,17 @@ ACHIEVEMENTS = (
 def unlock_for_artifact(
     state: GameState, target: str, field: str, artifact: str,
 ) -> Achievement | None:
-    """Выдаёт достижение при первом обнаружении связанного артефакта."""
+    """Выдаёт достижение при первом обнаружении артефакта.
+
+    Args:
+        state: Изменяемое состояние игрока.
+        target: Имя учебного стенда.
+        field: Поле с найденными данными.
+        artifact: Найденное значение.
+
+    Returns:
+        Новое достижение или None, если награды нет.
+    """
     for achievement in ACHIEVEMENTS:
         if (
             achievement.id not in state.achievements

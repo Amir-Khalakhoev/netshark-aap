@@ -53,7 +53,15 @@ SECTIONS = tuple(sections)
 
 
 def available_commands(section: Section, mission_stage: int) -> tuple[CommandSpec, ...]:
-    """Возвращает только инструменты, открытые на текущем этапе кампании."""
+    """Подбирает инструменты главы для текущего задания.
+
+    Args:
+        section: Выбранная глава.
+        mission_stage: Индекс текущей миссии.
+
+    Returns:
+        Кортеж доступных инструментов.
+    """
     return tuple(
         command for command in section.commands
         if command.mission_stage is None

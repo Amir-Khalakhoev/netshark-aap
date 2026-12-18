@@ -33,6 +33,15 @@ class CommandSpec:
 
 
 def _mission(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+    """Показывает условия текущей миссии.
+
+    Args:
+        args: Аргументы из строки терминала.
+        ctx: Контекст с текущим состоянием игрока.
+
+    Yields:
+        Строки результата, подсказку или маркер интерфейса.
+    """
     if args:
         yield OutputLine("Использование: mission", 0.1)
         return
@@ -49,6 +58,15 @@ def _mission(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
 
 
 def _curl(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+    """Выдаёт подготовленный HTTP-ответ учебного стенда.
+
+    Args:
+        args: Аргументы из строки терминала.
+        ctx: Контекст с текущим состоянием игрока.
+
+    Yields:
+        Строки результата, подсказку или маркер интерфейса.
+    """
     headers_only = args[:1] == ["-I"]
     if headers_only:
         args = args[1:]
@@ -104,6 +122,15 @@ def _curl(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
 
 
 def _wfuzz(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+    """Выводит заранее сохранённые результаты игрового задания.
+
+    Args:
+        args: Аргументы из строки терминала.
+        ctx: Контекст с текущим состоянием игрока.
+
+    Yields:
+        Строки результата, подсказку или маркер интерфейса.
+    """
     if len(args) < 2:
         yield OutputLine("Использование: wfuzz -w <словарь> <url с FUZZ>", 0.1)
         return
@@ -120,6 +147,15 @@ def _wfuzz(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
 
 
 def _metasploit(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+    """Выводит результат финальной игровой симуляции.
+
+    Args:
+        args: Аргументы из строки терминала.
+        ctx: Контекст с текущим состоянием игрока.
+
+    Yields:
+        Строки результата, подсказку или маркер интерфейса.
+    """
     if len(args) != 1:
         yield OutputLine("Использование: metasploit <ip>", 0.1)
         return
@@ -139,6 +175,15 @@ def _metasploit(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
 
 
 def _help(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+    """Показывает доступные команды или справку по одной команде.
+
+    Args:
+        args: Аргументы из строки терминала.
+        ctx: Контекст с текущим состоянием игрока.
+
+    Yields:
+        Строки результата, подсказку или маркер интерфейса.
+    """
     if len(args) == 1:
         spec = COMMANDS.get(args[0].lower())
         if spec is None or (spec.mission_stage is not None and ctx.state.mission_stage != spec.mission_stage and not (spec.name == "curl" and ctx.state.mission_stage == 1)):
@@ -158,6 +203,15 @@ def _help(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
 
 
 def _targets(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+    """Показывает учебную цель текущей миссии.
+
+    Args:
+        args: Аргументы из строки терминала.
+        ctx: Контекст с текущим состоянием игрока.
+
+    Yields:
+        Строки результата, подсказку или маркер интерфейса.
+    """
     if args:
         yield OutputLine("Использование: targets", 0.1)
         return
@@ -169,6 +223,15 @@ def _targets(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
 
 def _generic(handler_name: str):
     def run(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+        """Показывает сохранённые данные для выбранного инструмента.
+
+        Args:
+            args: Аргументы из строки терминала.
+            ctx: Контекст с текущим состоянием игрока.
+
+        Yields:
+            Строки результата, подсказку или маркер интерфейса.
+        """
         if len(args) != 1:
             yield OutputLine(f"Использование: {COMMANDS[handler_name].usage}", 0.1)
             return
@@ -192,6 +255,15 @@ def _generic(handler_name: str):
 
 
 def _clear(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+    """Запрашивает очистку истории терминала.
+
+    Args:
+        args: Аргументы из строки терминала.
+        ctx: Контекст с текущим состоянием игрока.
+
+    Yields:
+        Строки результата, подсказку или маркер интерфейса.
+    """
     if args:
         yield OutputLine("Использование: clear", 0.1)
         return
@@ -199,6 +271,15 @@ def _clear(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
 
 
 def _exit(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
+    """Запрашивает закрытие терминала.
+
+    Args:
+        args: Аргументы из строки терминала.
+        ctx: Контекст с текущим состоянием игрока.
+
+    Yields:
+        Строки результата, подсказку или маркер интерфейса.
+    """
     if args:
         yield OutputLine("Использование: exit", 0.1)
         return
