@@ -262,5 +262,24 @@ def main():
     sys.exit()
 
 
+def run() -> int:
+    """Запускает игру и сообщает об ошибках Pygame в консоли.
+
+    Returns:
+        Код завершения программы для операционной системы.
+    """
+    try:
+        main()
+    except pygame.error as error:
+        print(f"Ошибка Pygame: {error}", file=sys.stderr)
+        return 1
+    except SystemExit as exit_event:
+        return exit_event.code or 0
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    try:
+        sys.exit(run())
+    finally:
+        pygame.quit()
