@@ -18,6 +18,7 @@ class Achievement:
         artifact: Значение, которое нужно обнаружить.
         level: Минимальный уровень после награды.
     """
+
     id: str
     title: str
     description: str
@@ -29,38 +30,76 @@ class Achievement:
 
 ACHIEVEMENTS = (
     Achievement(
-        "domain_profile", "Профиль цели", "Собраны открытые сведения о домене.",
-        "kafka-server", "whois", "Organization: Kafka Research Lab", 1,
+        "domain_profile",
+        "Профиль цели",
+        "Собраны открытые сведения о домене.",
+        "kafka-server",
+        "whois",
+        "Organization: Kafka Research Lab",
+        1,
     ),
     Achievement(
-        "dns_footprint", "След в DNS", "Обнаружена DNS-запись учебного домена.",
-        "kafka-server", "dns", "kafka.local A 10.0.0.12", 1,
+        "dns_footprint",
+        "След в DNS",
+        "Обнаружена DNS-запись учебного домена.",
+        "kafka-server",
+        "dns",
+        "kafka.local A 10.0.0.12",
+        1,
     ),
     Achievement(
-        "first_service", "Первая служба", "Определены службы на открытых портах.",
-        "kafka-server", "services", "kafka 2.0.01", 2,
+        "first_service",
+        "Первая служба",
+        "Определены службы на открытых портах.",
+        "kafka-server",
+        "services",
+        "kafka 2.0.01",
+        2,
     ),
     Achievement(
-        "web_fingerprint", "Отпечаток веб-сервера", "Собраны HTTP-заголовки стенда.",
-        "kafka-server", "headers", "Server: nginx/1.18.0", 2,
+        "web_fingerprint",
+        "Отпечаток веб-сервера",
+        "Собраны HTTP-заголовки стенда.",
+        "kafka-server",
+        "headers",
+        "Server: nginx/1.18.0",
+        2,
     ),
     Achievement(
-        "first_footprint", "Первый след", "Найден первый скрытый путь.",
-        "kafka-server", "web_paths", "/robots.txt [200]", 3,
+        "first_footprint",
+        "Первый след",
+        "Найден первый скрытый путь.",
+        "kafka-server",
+        "web_paths",
+        "/robots.txt [200]",
+        3,
     ),
     Achievement(
-        "exposed_config", "Открытая конфигурация", "Обнаружен файл конфигурации.",
-        "kafka-server", "web_paths", "/.git/config [200]", 4,
+        "exposed_config",
+        "Открытая конфигурация",
+        "Обнаружен файл конфигурации.",
+        "kafka-server",
+        "web_paths",
+        "/.git/config [200]",
+        4,
     ),
     Achievement(
-        "admin_contact", "Контакт администратора", "Найден адрес администратора стенда.",
-        "kafka-server", "contact_data", "admin@kafka.local", 5,
+        "admin_contact",
+        "Контакт администратора",
+        "Найден адрес администратора стенда.",
+        "kafka-server",
+        "contact_data",
+        "admin@kafka.local",
+        5,
     ),
 )
 
 
 def unlock_for_artifact(
-    state: GameState, target: str, field: str, artifact: str,
+    state: GameState,
+    target: str,
+    field: str,
+    artifact: str,
 ) -> Achievement | None:
     """Выдаёт достижение при первом обнаружении артефакта.
 

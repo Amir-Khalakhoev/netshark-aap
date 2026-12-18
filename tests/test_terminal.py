@@ -14,10 +14,13 @@ def test_target_accepts_alias_and_rejects_unknown_host():
     assert find_target("unknown.invalid") is None
 
 
-@pytest.mark.parametrize("first,second", [
-    ("curl -I kafka.local", "curl kafka.local"),
-    ("curl kafka.local", "curl -I kafka.local"),
-])
+@pytest.mark.parametrize(
+    "first,second",
+    [
+        ("curl -I kafka.local", "curl kafka.local"),
+        ("curl kafka.local", "curl -I kafka.local"),
+    ],
+)
 def test_http_lesson_requires_headers_and_body(first, second):
     state = GameState()
     engine = TerminalEngine(state)
@@ -34,7 +37,9 @@ def test_missing_http_resource_does_not_count():
     assert state.mission_stage == 0
 
 
-@pytest.mark.parametrize("command", ["help", "mission", "targets", "clear", "exit"])
+@pytest.mark.parametrize(
+    "command", ["help", "mission", "targets", "clear", "exit"]
+)
 def test_builtin_commands_handle_valid_and_invalid_arguments(command):
     engine = TerminalEngine(GameState())
     assert len(list(engine.start_command(command))) >= 2
@@ -47,7 +52,9 @@ def test_unknown_and_blank_commands():
     assert "не найдена" in output(engine, "unknown-command")
 
 
-@pytest.mark.parametrize("command", ["curl", "curl -I", "curl kafka.local extra"])
+@pytest.mark.parametrize(
+    "command", ["curl", "curl -I", "curl kafka.local extra"]
+)
 def test_curl_rejects_bad_argument_count(command):
     state = GameState()
     assert "Использование" in output(TerminalEngine(state), command)
@@ -73,10 +80,13 @@ def test_http_headers_and_body_have_distinct_output():
     assert "<html>" in body
 
 
-@pytest.mark.parametrize("command", [
-    "curl -I blog.example.com/robots.txt",
-    "curl blog.example.com/",
-])
+@pytest.mark.parametrize(
+    "command",
+    [
+        "curl -I blog.example.com/robots.txt",
+        "curl blog.example.com/",
+    ],
+)
 def test_second_mission_requires_body_of_robots_file(command):
     state = GameState(level=2, mission_stage=1)
     output(TerminalEngine(state), command)
@@ -112,7 +122,11 @@ def test_locked_command_reports_error_and_preserves_progress():
 
 
 def test_bad_arguments_raise_in_handler_and_are_rendered_by_engine():
-    from netshark.terminal.commands import COMMANDS, CommandContext, CommandError
+    from netshark.terminal.commands import (
+        COMMANDS,
+        CommandContext,
+        CommandError,
+    )
 
     state = GameState()
     with pytest.raises(CommandError, match="Использование"):

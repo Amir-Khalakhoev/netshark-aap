@@ -5,7 +5,9 @@ import math
 import pygame
 
 
-def draw(surface: pygame.Surface, font: pygame.font.Font, openness: float) -> None:
+def draw(
+    surface: pygame.Surface, font: pygame.font.Font, openness: float
+) -> None:
     """Рисует кадр заставки.
 
     Args:
@@ -22,7 +24,7 @@ def draw(surface: pygame.Surface, font: pygame.font.Font, openness: float) -> No
             curve = 1 - (x / 28) ** 2
             upper = (2 - 8 * openness) * curve
             lower = (2 + 4 * openness) * curve
-            radius = math.sqrt((x / 2.1) ** 2 + y ** 2)
+            radius = math.sqrt((x / 2.1) ** 2 + y**2)
             char, color = " ", (190, 205, 198)
 
             if y == round(upper):
@@ -54,6 +56,8 @@ def draw(surface: pygame.Surface, font: pygame.font.Font, openness: float) -> No
         x = start_x
         for color, value in segments:
             if value.strip():
-                surface.blit(font.render(value, True, color),
-                             (x, start_y + row_index * line_height))
+                surface.blit(
+                    font.render(value, True, color),
+                    (x, start_y + row_index * line_height),
+                )
             x += char_width * len(value)

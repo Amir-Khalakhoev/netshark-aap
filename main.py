@@ -41,7 +41,8 @@ def _new_canvas(screen: pygame.Surface) -> pygame.Surface:
     """
     logical_height = 640
     logical_width = round(
-        logical_height * screen.get_width() / screen.get_height())
+        logical_height * screen.get_width() / screen.get_height()
+    )
     return pygame.Surface((logical_width, logical_height))
 
 
@@ -90,12 +91,18 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
                 break
-            if view == "book" and event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-                scale = min(screen.get_width()/960, screen.get_height()/640)
-                x = (event.pos[0] - screen.get_width()/2)/scale + 480
-                y = (event.pos[1] - screen.get_height()/2)/scale + 320
-                if 8 <= x <= 181 and 154 <= y < 154 + 59*len(SECTIONS):
-                    selected_section = int((y-154)//59)
+            if (
+                view == "book"
+                and event.type == pygame.MOUSEBUTTONDOWN
+                and event.button == 1
+            ):
+                scale = min(
+                    screen.get_width() / 960, screen.get_height() / 640
+                )
+                x = (event.pos[0] - screen.get_width() / 2) / scale + 480
+                y = (event.pos[1] - screen.get_height() / 2) / scale + 320
+                if 8 <= x <= 181 and 154 <= y < 154 + 59 * len(SECTIONS):
+                    selected_section = int((y - 154) // 59)
                     selected_page = 0
                     continue
                 if 422 <= x <= 698 and 574 <= y <= 621:
@@ -121,9 +128,9 @@ def main():
                 book_origin = "start"
                 continue
 
-            ctrl_book = (
-                event.mod & pygame.KMOD_CTRL
-                and event.key in (pygame.K_b, pygame.K_i)
+            ctrl_book = event.mod & pygame.KMOD_CTRL and event.key in (
+                pygame.K_b,
+                pygame.K_i,
             )
             if ctrl_book:
                 if view == "terminal":
@@ -140,19 +147,41 @@ def main():
                 elif event.key in (pygame.K_DOWN, pygame.K_s):
                     selected_section = (selected_section + 1) % len(SECTIONS)
                     selected_page = 0
-                elif event.key in (pygame.K_LEFT, pygame.K_PAGEUP, pygame.K_RIGHT, pygame.K_PAGEDOWN):
+                elif event.key in (
+                    pygame.K_LEFT,
+                    pygame.K_PAGEUP,
+                    pygame.K_RIGHT,
+                    pygame.K_PAGEDOWN,
+                ):
                     spreads = [
                         (index, page)
                         for index, section in enumerate(SECTIONS)
-                        for page in range(max(1, len(available_commands(section, state.mission_stage))))
+                        for page in range(
+                            max(
+                                1,
+                                len(
+                                    available_commands(
+                                        section, state.mission_stage
+                                    )
+                                ),
+                            )
+                        )
                     ]
                     pos = spreads.index((selected_section, selected_page))
-                    step = - \
-                        1 if event.key in (
-                            pygame.K_LEFT, pygame.K_PAGEUP) else 1
-                    selected_section, selected_page = spreads[(
-                        pos + step) % len(spreads)]
-                elif event.key in (pygame.K_t, pygame.K_e, pygame.K_RETURN, pygame.K_KP_ENTER):
+                    step = (
+                        -1
+                        if event.key in (pygame.K_LEFT, pygame.K_PAGEUP)
+                        else 1
+                    )
+                    selected_section, selected_page = spreads[
+                        (pos + step) % len(spreads)
+                    ]
+                elif event.key in (
+                    pygame.K_t,
+                    pygame.K_e,
+                    pygame.K_RETURN,
+                    pygame.K_KP_ENTER,
+                ):
                     view = "terminal"
                 elif event.key == pygame.K_ESCAPE:
                     if book_origin == "terminal":
@@ -169,26 +198,51 @@ def main():
         if view == "splash":
             if splash_size != screen.get_size():
                 splash_size = screen.get_size()
-                scale = min(screen.get_height()/640, screen.get_width()/540)
+                scale = min(
+                    screen.get_height() / 640, screen.get_width() / 540
+                )
                 eye_font = pygame.font.SysFont(
-                    "dejavusansmono", max(6, round(12*scale)))
-                logo_font = pygame.font.Font(None, round(28*scale))
+                    "dejavusansmono", max(6, round(12 * scale))
+                )
+                logo_font = pygame.font.Font(None, round(28 * scale))
                 prompt_font = pygame.font.SysFont(
-                    "dejavusans", round(15*scale))
+                    "dejavusans", round(15 * scale)
+                )
             draw_eye(screen, eye_font, _eye_openness(splash_elapsed))
             logo = logo_font.render("NetShark", True, (220, 230, 220))
             prompt = prompt_font.render(
-                "Нажмите любую клавишу", True, (145, 165, 155))
-            screen.blit(logo, logo.get_rect(
-                center=(screen.get_width()//2, screen.get_height()//2 + round(160*scale))))
-            screen.blit(prompt, prompt.get_rect(
-                center=(screen.get_width()//2, screen.get_height()//2 + round(202*scale))))
+                "Нажмите любую клавишу", True, (145, 165, 155)
+            )
+            screen.blit(
+                logo,
+                logo.get_rect(
+                    center=(
+                        screen.get_width() // 2,
+                        screen.get_height() // 2 + round(160 * scale),
+                    )
+                ),
+            )
+            screen.blit(
+                prompt,
+                prompt.get_rect(
+                    center=(
+                        screen.get_width() // 2,
+                        screen.get_height() // 2 + round(202 * scale),
+                    )
+                ),
+            )
         elif view == "book":
             pages = available_commands(
-                SECTIONS[selected_section], state.mission_stage)
+                SECTIONS[selected_section], state.mission_stage
+            )
             selected_page %= max(1, len(pages))
-            draw_book(canvas, selected_section, selected_page,
-                      state.level, state.mission_stage)
+            draw_book(
+                canvas,
+                selected_section,
+                selected_page,
+                state.level,
+                state.mission_stage,
+            )
         elif view == "terminal":
             terminal.update(dt)
             if not terminal.is_open:

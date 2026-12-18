@@ -1,7 +1,11 @@
 import pytest
 
 from netshark.achievements import ACHIEVEMENTS, unlock_for_artifact
-from netshark.progression import MISSIONS, complete_current_mission, current_mission
+from netshark.progression import (
+    MISSIONS,
+    complete_current_mission,
+    current_mission,
+)
 from netshark.world import GameState
 
 
