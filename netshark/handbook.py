@@ -7,6 +7,14 @@ from netshark.terminal.commands import COMMANDS, CommandSpec
 
 @dataclass(frozen=True)
 class Section:
+    """Описывает главу справочника.
+
+    Attributes:
+        title: Название главы.
+        required_level: Уровень доступа.
+        paragraphs: Текст главы.
+        commands: Инструменты, описанные в главе.
+    """
     title: str
     required_level: int
     paragraphs: tuple[str, ...] = ()
@@ -41,7 +49,8 @@ CATEGORY_ORDER = ("Разведка", "Анализ", "Доступ")
 
 sections = list(INTRO_SECTIONS)
 for category in CATEGORY_ORDER:
-    commands = tuple(spec for spec in COMMANDS.values() if spec.category == category and spec.mission_stage is not None)
+    commands = tuple(spec for spec in COMMANDS.values(
+    ) if spec.category == category and spec.mission_stage is not None)
     if not commands:
         continue
 

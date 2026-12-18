@@ -12,6 +12,14 @@ from netshark.world import GameState
 
 
 def _eye_openness(elapsed: float) -> float:
+    """Рассчитывает фазу моргания.
+
+    Args:
+        elapsed: Время с начала заставки в секундах.
+
+    Returns:
+        Степень открытия глаза от нуля до единицы.
+    """
     cycle = elapsed % 3.2
     if cycle < 0.45:
         return cycle / 0.45
@@ -23,12 +31,27 @@ def _eye_openness(elapsed: float) -> float:
 
 
 def _new_canvas(screen: pygame.Surface) -> pygame.Surface:
+    """Создаёт холст с пропорциями экрана.
+
+    Args:
+        screen: Поверхность окна игры.
+
+    Returns:
+        Поверхность для отрисовки кадра.
+    """
     logical_height = 640
-    logical_width = round(logical_height * screen.get_width() / screen.get_height())
+    logical_width = round(
+        logical_height * screen.get_width() / screen.get_height())
     return pygame.Surface((logical_width, logical_height))
 
 
 def _present(canvas: pygame.Surface, screen: pygame.Surface) -> None:
+    """Масштабирует и выводит кадр.
+
+    Args:
+        canvas: Исходный холст кадра.
+        screen: Поверхность окна игры.
+    """
     scale = screen.get_height() / canvas.get_height()
     size = (round(canvas.get_width() * scale), screen.get_height())
     scaled = pygame.transform.smoothscale(canvas, size)
@@ -37,6 +60,7 @@ def _present(canvas: pygame.Surface, screen: pygame.Surface) -> None:
 
 
 def main():
+    """Запускает заставку и цикл обработки событий игры."""
     pygame.init()
     screen = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
     pygame.display.set_caption("NetShark")
@@ -123,8 +147,11 @@ def main():
                         for page in range(max(1, len(available_commands(section, state.mission_stage))))
                     ]
                     pos = spreads.index((selected_section, selected_page))
-                    step = -1 if event.key in (pygame.K_LEFT, pygame.K_PAGEUP) else 1
-                    selected_section, selected_page = spreads[(pos + step) % len(spreads)]
+                    step = - \
+                        1 if event.key in (
+                            pygame.K_LEFT, pygame.K_PAGEUP) else 1
+                    selected_section, selected_page = spreads[(
+                        pos + step) % len(spreads)]
                 elif event.key in (pygame.K_t, pygame.K_e, pygame.K_RETURN, pygame.K_KP_ENTER):
                     view = "terminal"
                 elif event.key == pygame.K_ESCAPE:
@@ -143,18 +170,25 @@ def main():
             if splash_size != screen.get_size():
                 splash_size = screen.get_size()
                 scale = min(screen.get_height()/640, screen.get_width()/540)
-                eye_font = pygame.font.SysFont("dejavusansmono", max(6, round(12*scale)))
+                eye_font = pygame.font.SysFont(
+                    "dejavusansmono", max(6, round(12*scale)))
                 logo_font = pygame.font.Font(None, round(28*scale))
-                prompt_font = pygame.font.SysFont("dejavusans", round(15*scale))
+                prompt_font = pygame.font.SysFont(
+                    "dejavusans", round(15*scale))
             draw_eye(screen, eye_font, _eye_openness(splash_elapsed))
             logo = logo_font.render("NetShark", True, (220, 230, 220))
-            prompt = prompt_font.render("Нажмите любую клавишу", True, (145, 165, 155))
-            screen.blit(logo, logo.get_rect(center=(screen.get_width()//2, screen.get_height()//2 + round(160*scale))))
-            screen.blit(prompt, prompt.get_rect(center=(screen.get_width()//2, screen.get_height()//2 + round(202*scale))))
+            prompt = prompt_font.render(
+                "Нажмите любую клавишу", True, (145, 165, 155))
+            screen.blit(logo, logo.get_rect(
+                center=(screen.get_width()//2, screen.get_height()//2 + round(160*scale))))
+            screen.blit(prompt, prompt.get_rect(
+                center=(screen.get_width()//2, screen.get_height()//2 + round(202*scale))))
         elif view == "book":
-            pages = available_commands(SECTIONS[selected_section], state.mission_stage)
+            pages = available_commands(
+                SECTIONS[selected_section], state.mission_stage)
             selected_page %= max(1, len(pages))
-            draw_book(canvas, selected_section, selected_page, state.level, state.mission_stage)
+            draw_book(canvas, selected_section, selected_page,
+                      state.level, state.mission_stage)
         elif view == "terminal":
             terminal.update(dt)
             if not terminal.is_open:

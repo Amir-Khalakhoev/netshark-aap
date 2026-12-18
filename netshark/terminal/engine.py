@@ -5,6 +5,7 @@ from typing import Iterator
 from netshark.terminal.commands import (
     COMMANDS,
     CommandContext,
+    CommandError,
     CommandSpec,
     OutputLine,
 )
@@ -13,7 +14,7 @@ from netshark.world import GameState
 __all__ = ["TerminalEngine", "OutputLine"]
 
 
-class CommandUnavailable(ValueError):
+class CommandUnavailable(CommandError):
     """Сигнализирует, что команду нельзя запустить."""
 
 
@@ -53,7 +54,7 @@ class TerminalEngine:
             spec = self._find_command(name)
             ctx = CommandContext(state=self.state)
             yield from spec.handler(args, ctx)
-        except CommandUnavailable as error:
+        except CommandError as error:
             yield OutputLine(str(error), 0.1)
 
     def _find_command(self, name: str) -> CommandSpec:

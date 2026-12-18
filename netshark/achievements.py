@@ -7,6 +7,17 @@ from netshark.world import GameState
 
 @dataclass(frozen=True)
 class Achievement:
+    """Описывает условие получения достижения.
+
+    Attributes:
+        id: Уникальный идентификатор.
+        title: Заголовок уведомления.
+        description: Текст уведомления.
+        target: Имя стенда.
+        field: Поле результата.
+        artifact: Значение, которое нужно обнаружить.
+        level: Минимальный уровень после награды.
+    """
     id: str
     title: str
     description: str

@@ -7,6 +7,16 @@ from netshark.world import GameState
 
 @dataclass(frozen=True)
 class Mission:
+    """Описывает одно задание кампании.
+
+    Attributes:
+        title: Название задания.
+        briefing: Вводная для игрока.
+        objective: Результат, который требуется получить.
+        target: Имя учебного стенда.
+        handbook: Название нужного раздела.
+        reward: Сообщение о награде.
+    """
     title: str
     briefing: str
     objective: str
@@ -82,5 +92,6 @@ def complete_current_mission(state: GameState) -> Mission | None:
         return None
     state.mission_stage += 1
     state.level = max(state.level, state.mission_stage + 1)
-    state.notifications.append((f"Задание выполнено: {mission.title}", mission.reward))
+    state.notifications.append(
+        (f"Задание выполнено: {mission.title}", mission.reward))
     return mission

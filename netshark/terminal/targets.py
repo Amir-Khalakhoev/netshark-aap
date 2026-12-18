@@ -3,6 +3,13 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class Target:
+    """Описывает локальный учебный стенд.
+
+    Attributes:
+        name: Внутреннее имя стенда.
+        hosts: Имена и адреса для поиска.
+        data: Подготовленные ответы по типам данных.
+    """
     name: str
     hosts: tuple[str, ...]
     data: dict[str, tuple[str, ...]] = field(default_factory=dict)

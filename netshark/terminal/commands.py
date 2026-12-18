@@ -9,25 +9,53 @@ from netshark.terminal.targets import TARGETS, find_target
 from netshark.world import GameState
 
 
+class CommandError(ValueError):
+    """Ошибка ввода или доступа в игровом терминале."""
+
+
 @dataclass(frozen=True)
 class OutputLine:
+    """Описывает строку вывода.
+
+    Attributes:
+        text: Текст или управляющая метка.
+        delay: Задержка до следующей строки в секундах.
+    """
     text: str
     delay: float
 
 
 @dataclass(frozen=True)
 class CommandContext:
+    """Передаёт обработчику контекст игры.
+
+    Attributes:
+        state: Общее состояние игрока.
+    """
     state: GameState
 
 
 @dataclass(frozen=True)
 class CommandSpec:
+    """Описывает команду терминала.
+
+    Attributes:
+        name: Имя команды.
+        description: Текст справки.
+        usage: Формат ввода.
+        required_level: Минимальный уровень.
+        fields: Поля ответа и задержки вывода в секундах.
+        handler: Функция обработки команды.
+        category: Глава справочника.
+        mission_stage: Этап открытия или None для общих команд.
+    """
     name: str
     description: str
     usage: str
     required_level: int = 1
     fields: dict[str, float] = field(default_factory=dict)
-    handler: Callable[[list[str], CommandContext], Iterator[OutputLine]] | None = None
+    handler: Callable[[list[str], CommandContext],
+                      Iterator[OutputLine]] | None = None
     category: str = "Разведка"
     mission_stage: int | None = None
 
@@ -43,8 +71,7 @@ def _mission(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
         Строки результата, подсказку или маркер интерфейса.
     """
     if args:
-        yield OutputLine("Использование: mission", 0.1)
-        return
+        raise CommandError("Использование: mission")
     mission = current_mission(ctx.state)
     if mission is None:
         yield OutputLine("Кампания завершена. Все учебные этапы пройдены.", 0.0)
@@ -71,16 +98,14 @@ def _curl(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
     if headers_only:
         args = args[1:]
     if len(args) != 1:
-        yield OutputLine("Использование: curl [-I] <url>", 0.1)
-        return
+        raise CommandError("Использование: curl [-I] <url>")
     url = args[0].removeprefix("http://").removeprefix("https://")
     host, _, path = url.partition("/")
     path = "/" + path
     target = find_target(host)
     mission = current_mission(ctx.state)
     if target is None or mission is None or target.name != mission.target:
-        yield OutputLine("Проверь адрес учебного сайта в mission.", 0.1)
-        return
+        raise CommandError("Проверь адрес учебного сайта в mission.")
 
     stage = ctx.state.mission_stage
     bodies = {
@@ -132,11 +157,9 @@ def _wfuzz(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
         Строки результата, подсказку или маркер интерфейса.
     """
     if len(args) < 2:
-        yield OutputLine("Использование: wfuzz -w <словарь> <url с FUZZ>", 0.1)
-        return
+        raise CommandError("Использование: wfuzz -w <словарь> <url с FUZZ>")
     if ctx.state.mission_stage != 5:
-        yield OutputLine("Сначала выполни текущее задание. Введи mission.", 0.1)
-        return
+        raise CommandError("Сначала выполни текущее задание. Введи mission.")
     mission = current_mission(ctx.state)
     target = find_target(mission.target)
     yield OutputLine(f"[*] Wfuzz: перебор путей на {target.name} (симуляция)", 0.2)
@@ -157,15 +180,12 @@ def _metasploit(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
         Строки результата, подсказку или маркер интерфейса.
     """
     if len(args) != 1:
-        yield OutputLine("Использование: metasploit <ip>", 0.1)
-        return
+        raise CommandError("Использование: metasploit <ip>")
     if ctx.state.mission_stage != 6:
-        yield OutputLine("Сначала выполни текущее задание. Введи mission.", 0.1)
-        return
+        raise CommandError("Сначала выполни текущее задание. Введи mission.")
     target = find_target(args[0])
     if target is None or target.name != current_mission(ctx.state).target:
-        yield OutputLine(f"Учебная цель не найдена: {args[0]}", 0.1)
-        return
+        raise CommandError(f"Учебная цель не найдена: {args[0]}")
     yield OutputLine("[*] Инициализация Metasploit Framework (симуляция)...", 0.35)
     yield OutputLine(f"[*] Выбран подготовленный сценарий для {target.hosts[0]}...", 0.45)
     yield OutputLine("[*] Выполнение в изолированной игровой лаборатории...", 0.5)
@@ -187,14 +207,12 @@ def _help(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
     if len(args) == 1:
         spec = COMMANDS.get(args[0].lower())
         if spec is None or (spec.mission_stage is not None and ctx.state.mission_stage != spec.mission_stage and not (spec.name == "curl" and ctx.state.mission_stage == 1)):
-            yield OutputLine(f"Команда не открыта: {args[0]}", 0.1)
-            return
+            raise CommandError(f"Команда не открыта: {args[0]}")
         yield OutputLine(f"{spec.name} — {spec.description}", 0.0)
         yield OutputLine(f"Использование: {spec.usage}", 0.05)
         return
     if args:
-        yield OutputLine("Использование: help [команда]", 0.1)
-        return
+        raise CommandError("Использование: help [команда]")
     yield OutputLine("Доступные команды:", 0.0)
     for spec in COMMANDS.values():
         if spec.mission_stage is None or ctx.state.mission_stage == spec.mission_stage or (spec.name == "curl" and ctx.state.mission_stage == 1):
@@ -213,8 +231,7 @@ def _targets(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
         Строки результата, подсказку или маркер интерфейса.
     """
     if args:
-        yield OutputLine("Использование: targets", 0.1)
-        return
+        raise CommandError("Использование: targets")
     mission = current_mission(ctx.state)
     target_key = mission.target if mission else "kafka-server"
     target = find_target(target_key)
@@ -222,6 +239,14 @@ def _targets(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
 
 
 def _generic(handler_name: str):
+    """Создаёт обработчик ответов из данных стенда.
+
+    Args:
+        handler_name: Имя команды в реестре.
+
+    Returns:
+        Функция, которая отдаёт строки ответа.
+    """
     def run(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
         """Показывает сохранённые данные для выбранного инструмента.
 
@@ -233,17 +258,16 @@ def _generic(handler_name: str):
             Строки результата, подсказку или маркер интерфейса.
         """
         if len(args) != 1:
-            yield OutputLine(f"Использование: {COMMANDS[handler_name].usage}", 0.1)
-            return
+            raise CommandError(
+                f"Использование: {COMMANDS[handler_name].usage}")
         target = find_target(args[0])
         if target is None:
-            yield OutputLine(f"Учебная цель не найдена: {args[0]}", 0.1)
-            return
+            raise CommandError(f"Учебная цель не найдена: {args[0]}")
         spec = COMMANDS[handler_name]
         mission = current_mission(ctx.state)
         if target.name != mission.target:
-            yield OutputLine(f"Для текущего задания используй цель {mission.target}.", 0.1)
-            return
+            raise CommandError(
+                f"Для текущего задания используй цель {mission.target}.")
         yield OutputLine(f"[*] {spec.name} -> {target.name} (симуляция)", 0.15)
         for field_name, delay in spec.fields.items():
             for row in target.data.get(field_name, ()):
@@ -265,8 +289,7 @@ def _clear(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
         Строки результата, подсказку или маркер интерфейса.
     """
     if args:
-        yield OutputLine("Использование: clear", 0.1)
-        return
+        raise CommandError("Использование: clear")
     yield OutputLine("__CLEAR__", 0.0)
 
 
@@ -281,8 +304,7 @@ def _exit(args: list[str], ctx: CommandContext) -> Iterator[OutputLine]:
         Строки результата, подсказку или маркер интерфейса.
     """
     if args:
-        yield OutputLine("Использование: exit", 0.1)
-        return
+        raise CommandError("Использование: exit")
     yield OutputLine("__EXIT__", 0.0)
 
 

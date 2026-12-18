@@ -19,7 +19,8 @@ def test_keyboard_input_respects_terminal_state(terminal):
     terminal.open()
     terminal.handle_event(letter)
     assert terminal.input_text == "h"
-    terminal.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_BACKSPACE))
+    terminal.handle_event(pygame.event.Event(
+        pygame.KEYDOWN, key=pygame.K_BACKSPACE))
     assert terminal.input_text == ""
 
 
@@ -27,10 +28,12 @@ def test_submit_and_drain_output(terminal):
     terminal.open()
     previous = terminal.history.copy()
     terminal.input_text = " "
-    terminal.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+    terminal.handle_event(pygame.event.Event(
+        pygame.KEYDOWN, key=pygame.K_RETURN))
     assert terminal.history == previous
     terminal.input_text = "help"
-    terminal.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+    terminal.handle_event(pygame.event.Event(
+        pygame.KEYDOWN, key=pygame.K_RETURN))
     for _ in range(30):
         terminal.update(1)
     assert terminal.input_text == ""
@@ -57,7 +60,8 @@ def test_notification_queue_waits_until_current_message_expires():
 def test_terminal_processes_control_commands(terminal, command):
     terminal.open()
     terminal.input_text = command
-    terminal.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+    terminal.handle_event(pygame.event.Event(
+        pygame.KEYDOWN, key=pygame.K_RETURN))
     terminal.update(1)
     if command == "clear":
         assert terminal.history == []
@@ -70,7 +74,8 @@ def test_terminal_processes_control_commands(terminal, command):
 def test_escape_clears_input_and_allows_reopening(terminal):
     terminal.open()
     terminal.input_text = "help"
-    terminal.handle_event(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_ESCAPE))
+    terminal.handle_event(pygame.event.Event(
+        pygame.KEYDOWN, key=pygame.K_ESCAPE))
     assert not terminal.is_open
     terminal.open()
     assert terminal.is_open

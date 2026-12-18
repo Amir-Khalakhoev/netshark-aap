@@ -98,3 +98,26 @@ def test_detailed_help_reports_usage_and_unknown_command():
     engine = TerminalEngine(GameState())
     assert "Использование: curl" in output(engine, "help curl")
     assert "Команда не открыта" in output(engine, "help unknown-command")
+
+
+def test_locked_command_reports_error_and_preserves_progress():
+    state = GameState()
+    engine = TerminalEngine(state)
+
+    result = output(engine, "nmap kafka-server")
+
+    assert "пока закрыта" in result
+    assert state.mission_stage == 0
+    assert not state.notifications
+
+
+def test_bad_arguments_raise_in_handler_and_are_rendered_by_engine():
+    from netshark.terminal.commands import COMMANDS, CommandContext, CommandError
+
+    state = GameState()
+    with pytest.raises(CommandError, match="Использование"):
+        list(COMMANDS["mission"].handler(["extra"], CommandContext(state)))
+
+    assert "Использование: mission" in output(
+        TerminalEngine(state), "mission extra"
+    )

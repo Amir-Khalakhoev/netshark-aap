@@ -6,6 +6,13 @@ import pygame
 
 
 def draw(surface: pygame.Surface, font: pygame.font.Font, openness: float) -> None:
+    """Рисует кадр заставки.
+
+    Args:
+        surface: Поверхность кадра.
+        font: Моноширинный шрифт заставки.
+        openness: Текущая степень открытия глаза.
+    """
     surface.fill((10, 16, 18))
     rows = []
 
@@ -47,5 +54,6 @@ def draw(surface: pygame.Surface, font: pygame.font.Font, openness: float) -> No
         x = start_x
         for color, value in segments:
             if value.strip():
-                surface.blit(font.render(value, True, color), (x, start_y + row_index * line_height))
+                surface.blit(font.render(value, True, color),
+                             (x, start_y + row_index * line_height))
             x += char_width * len(value)
